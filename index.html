@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Optimization -->
+    <title>Pawns.app: Earn Passive Income by Sharing Your Internet | Start Earning Today</title>
+    <meta name="description" content="Start earning passive income today with Pawns.app. Share your unused internet bandwidth and complete paid surveys for easy cash. Sign up through our referral link and boost your earnings!">
+    <meta name="keywords" content="Pawns.app referral, passive income, make money online, share internet, paid surveys, remote earning, easy cash, referral link">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font import (Inter) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f9; /* Light off-white background */
+        }
+        /* Style for the earnings range slider */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            border: 1px solid #000;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #4F46E5; /* Indigo */
+            cursor: pointer;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            margin-top: -8px; /* Offset for track */
+        }
+        input[type=range]::-moz-range-thumb {
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #4F46E5; /* Indigo */
+            cursor: pointer;
+            border: 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-10 px-4">
+
+    <!-- Header & Hero Section -->
+    <header class="text-center max-w-4xl w-full mb-12">
+        <h1 class="text-5xl md:text-6xl font-extrabold text-gray-800 leading-tight mb-4">
+            Turn Your Idle Internet Into <span class="text-indigo-600">Passive Income</span>
+        </h1>
+        <p class="text-xl text-gray-600 mb-8">
+            Pawns.app lets you earn money effortlessly by sharing your unused internet bandwidth and completing quick surveys.
+        </p>
+
+        <!-- Main CTA Card -->
+        <div class="bg-white p-6 md:p-10 rounded-xl shadow-2xl border-4 border-indigo-500/50 transform transition duration-500 hover:scale-[1.02]">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Ready to Start Earning?</h2>
+            <p class="text-lg text-gray-700 mb-6">
+                Use our exclusive referral link to sign up and get a starting bonus!
+            </p>
+            <div class="flex flex-col md:flex-row gap-3 items-center justify-center">
+                <input type="text" id="referralLink" value="https://pawns.app?r=1112465" readonly
+                       class="flex-grow w-full md:w-auto p-3 text-lg text-indigo-700 bg-indigo-50 border border-indigo-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 truncate"
+                       aria-label="Pawns.app Referral Link">
+
+                <button id="copyButton"
+                        class="w-full md:w-auto flex-shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition duration-300 ease-in-out transform hover:scale-105 active:scale-95">
+                    Copy Link & Sign Up!
+                </button>
+            </div>
+            <p id="copyMessage" class="mt-3 text-sm text-green-600 font-medium hidden">Link copied to clipboard! Start earning now!</p>
+        </div>
+    </header>
+
+    <!-- Interactive Earnings Estimator -->
+    <section class="max-w-4xl w-full mb-12 bg-white p-8 rounded-xl shadow-xl">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2 border-indigo-100 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7 text-indigo-500 mr-3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.523 9.888 12 8.323 12 4.5m5.25 15.242a48.27 48.27 0 0 0 6.574-2.126l-1.64-1.64a4.12 4.12 0 0 1-.942-.825 4.12 4.12 0 0 1-.825-.942l-1.64-1.64a48.27 48.27 0 0 0-2.126 6.574m-10.973 1.176-.942-.825a4.12 4.12 0 0 1-.825-.942l-1.64-1.64a48.27 48.27 0 0 0-2.126 6.574m7.136-1.176-.942-.825a4.12 4.12 0 0 1-.825-.942l-1.64-1.64a48.27 48.27 0 0 0-2.126 6.574m12.181-12.001c.214.214.56.214.774 0l1.458-1.458c.214-.214.214-.56 0-.774l-1.458-1.458c-.214-.214-.56-.214-.774 0l-1.458 1.458c-.214.214-.214.56 0 .774l1.458 1.458Z" />
+            </svg>
+            Daily Earning Estimator (Fun Sim)
+        </h2>
+        <p class="text-gray-600 mb-6">Drag the slider to see how your potential passive income can grow based on your shared bandwidth and survey activity.</p>
+
+        <label for="activityRange" class="block text-xl font-medium text-gray-700 mb-3">
+            Your Activity Level: <span id="activityValue" class="text-indigo-600 font-extrabold">Medium</span>
+        </label>
+        <input type="range" id="activityRange" min="1" max="100" value="50" class="w-full h-2 bg-indigo-200 rounded-lg appearance-none cursor-pointer range-lg">
+
+        <div class="mt-8 p-6 bg-indigo-50 rounded-lg border border-indigo-200 shadow-inner">
+            <p class="text-lg text-gray-700 font-semibold">Estimated Passive Daily Earning:</p>
+            <p class="text-4xl font-extrabold text-indigo-700 mt-2">$<span id="estimatedEarnings">0.50</span></p>
+            <p class="text-sm text-gray-500 mt-2">
+                *This is a fun simulation and not a guarantee of earnings. Actual income depends on your location, demand, and activity.
+            </p>
+        </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section class="max-w-4xl w-full mb-12">
+        <h2 class="text-3xl font-bold text-gray-800 text-center mb-8">Why Pawns.app is the Best Passive Income App</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Feature 1 -->
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-teal-500">
+                <div class="text-teal-500 mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.03 60.03 0 0 0 20.5 0m-20.5 0a60.03 60.03 0 0 1 20.5 0m-1.5 6a.75.75 0 0 1-.75.75H2.25a.75.75 0 0 1-.75-.75V3.75A.75.75 0 0 1 2.25 3h1.372c.516 0 .966.366 1.1.874l.67 2.012a.75.75 0 0 0 1.074.456l3.96-2.903a.75.75 0 0 1 .83 0l3.96 2.903a.75.75 0 0 0 1.074-.456l.67-2.012c.134-.508.584-.874 1.1-.874h1.372c.414 0 .75.336.75.75v15z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-2 text-gray-800">Effortless Sharing</h3>
+                <p class="text-gray-600">Simply run the app in the background. It uses your unused bandwidth without affecting your browsing speed.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-yellow-500">
+                <div class="text-yellow-500 mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 0-6-6m-3 1.5a4.5 4.5 0 0 1-4.5 4.5h-1.5a.75.75 0 0 0 0 1.5h1.5A4.5 4.5 0 0 0 18 13.5v-1.5m-3-7.5a.75.75 0 0 0-.75-.75h-.75a.75.75 0 0 0 0 1.5h.75a.75.75 0 0 0 .75-.75ZM15 18.75a.75.75 0 0 0-.75-.75h-.75a.75.75 0 0 0 0 1.5h.75a.75.75 0 0 0 .75-.75ZM12 7.5a.75.75 0 0 0-.75-.75H3a.75.75 0 0 0 0 1.5h8.25A.75.75 0 0 0 12 7.5ZM12 12a.75.75 0 0 0-.75-.75H3a.75.75 0 0 0 0 1.5h8.25A.75.75 0 0 0 12 12ZM12 16.5a.75.75 0 0 0-.75-.75H3a.75.75 0 0 0 0 1.5h8.25A.75.75 0 0 0 12 16.5Z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-2 text-gray-800">Earn More with Surveys</h3>
+                <p class="text-gray-600">Boost your earnings significantly by participating in paid surveys tailored to your profile.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-pink-500">
+                <div class="text-pink-500 mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.03 60.03 0 0 1 20.5 0l-1.52-2.316a9.555 9.555 0 0 1-.958-3.212M2.25 18.75V20.25c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-1.5" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 18.75v1.5c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-1.5m-1.5-6a5.57 5.57 0 0 0-.323-2.09c-.279-.696-.644-1.353-1.077-1.956M18.75 18.75H5.25m-.75 0c-1.657 0-3-.672-3-1.5S3.593 15.75 5.25 15.75h14.5c1.657 0 3 .672 3 1.5S20.407 18.75 18.75 18.75m-.75 0c-.828 0-1.5-.672-1.5-1.5S17.172 15.75 18 15.75" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-2 text-gray-800">Low Payout Threshold</h3>
+                <p class="text-gray-600">Cash out easily via PayPal, Bitcoin, or gift cards with one of the lowest payout thresholds in the industry.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section (Repeating the link is good for conversion) -->
+    <section class="max-w-4xl w-full text-center bg-indigo-600 p-8 md:p-12 rounded-xl shadow-2xl">
+        <h2 class="text-3xl font-bold text-white mb-4">Start Your Passive Income Journey Now!</h2>
+        <p class="text-xl text-indigo-100 mb-8">Click the button to secure your starting bonus and join millions of users.</p>
+        <a href="https://pawns.app?r=1112465" target="_blank" rel="noopener noreferrer"
+           class="inline-block bg-yellow-400 hover:bg-yellow-500 text-indigo-900 text-2xl font-extrabold py-4 px-10 rounded-full shadow-2xl transition duration-300 ease-in-out transform hover:scale-105 active:scale-95 border-b-4 border-yellow-600">
+            Sign Up with My Referral Link!
+        </a>
+    </section>
+
+    <!-- Footer for credibility -->
+    <footer class="mt-12 text-center text-sm text-gray-500 max-w-4xl w-full">
+        <p>&copy; 2025 Pawns.app Referral Page. This page promotes a third-party service. Earnings are estimates only.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const referralLinkInput = document.getElementById('referralLink');
+            const copyButton = document.getElementById('copyButton');
+            const copyMessage = document.getElementById('copyMessage');
+            const activityRange = document.getElementById('activityRange');
+            const activityValueSpan = document.getElementById('activityValue');
+            const estimatedEarningsSpan = document.getElementById('estimatedEarnings');
+
+            // --- 1. Copy to Clipboard Functionality ---
+            copyButton.addEventListener('click', () => {
+                // Select the text field
+                referralLinkInput.select();
+                referralLinkInput.setSelectionRange(0, 99999); // For mobile devices
+
+                try {
+                    // Copy the text inside the text field
+                    const successful = document.execCommand('copy');
+                    if (successful) {
+                        // Display success message
+                        copyMessage.classList.remove('hidden');
+                        setTimeout(() => {
+                            copyMessage.classList.add('hidden');
+                        }, 3000); // Hide message after 3 seconds
+                    } else {
+                        console.error('Copy failed.');
+                    }
+                } catch (err) {
+                    console.error('Fallback: Copy command failed', err);
+                }
+            });
+
+            // --- 2. Interactive Earnings Estimator Functionality ---
+            const updateEarnings = () => {
+                const activityLevel = parseInt(activityRange.value);
+                let earnings = 0;
+                let activityText = '';
+
+                // Define earning curve and text based on slider value (1-100)
+                if (activityLevel <= 33) {
+                    // Low activity (Bandwidth sharing only, minimal surveys)
+                    earnings = 0.05 + (activityLevel * 0.012);
+                    activityText = 'Low (Bandwidth Only)';
+                } else if (activityLevel <= 66) {
+                    // Medium activity (Bandwidth + occasional surveys)
+                    earnings = 0.50 + ((activityLevel - 33) * 0.02);
+                    activityText = 'Medium (Regular Use)';
+                } else {
+                    // High activity (Bandwidth + daily surveys)
+                    earnings = 1.25 + ((activityLevel - 66) * 0.055);
+                    activityText = 'High (Maximized Earnings)';
+                }
+
+                // Format the earnings to 2 decimal places
+                const formattedEarnings = earnings.toFixed(2);
+
+                // Update the UI
+                activityValueSpan.textContent = activityText;
+                estimatedEarningsSpan.textContent = formattedEarnings;
+            };
+
+            // Initial update
+            updateEarnings();
+
+            // Listen for slider changes
+            activityRange.addEventListener('input', updateEarnings);
+        });
+    </script>
+</body>
+</html>
